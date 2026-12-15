@@ -57,3 +57,7 @@ Adding a new method: implement `IImageOperation` (Core), derive an `OperationEdi
 
 - [Magick.NET](https://github.com/dlemstra/Magick.NET) (ImageMagick) – Apache 2.0
 - [OpenCvSharp4](https://github.com/shimat/opencvsharp) (OpenCV) – Apache 2.0
+
+## License / Lizenz
+
+MIT – see [LICENSE](LICENSE). / MIT – siehe [LICENSE](LICENSE).

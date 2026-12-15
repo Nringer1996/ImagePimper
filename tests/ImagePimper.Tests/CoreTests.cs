@@ -301,6 +301,89 @@ namespace ImagePimper.Tests
             File.WriteAllText(Path.Combine(Path.GetTempPath(), "ImagePimper_FormatMatrix.md"), sb + "\n" + string.Join("\n", failures));
             Assert.Empty(failures);
         }
+    
+        // ---- Display loading (viewer / preview) ----
+
+        private static MagickImage RedTopBlueBottom()
+        {
+            // 40x20 landscape: left half red, right half blue.
+            var img = new MagickImage(MagickColors.Red, 40, 20);
+            img.Draw(new ImageMagick.Drawing.DrawableFillColor(MagickColors.Blue), new ImageMagick.Drawing.DrawableRectangle(20, 0, 39, 19));
+            return img;
+        }
+
+        [Theory]
+        [InlineData(MagickFormat.Jpeg, "jpg")]   // GDI+ fast path
+        [InlineData(MagickFormat.Png, "png")]    // GDI+ fast path
+        [InlineData(MagickFormat.WebP, "webp")]  // Magick.NET path
+        public void LoadBitmapAppliesExifOrientation(MagickFormat fmt, string ext)
+        {
+            var dir = TestImages.NewTempDir();
+            using (var img = RedTopBlueBottom())
+            {
+                var exif = new ExifProfile();
+                exif.SetValue(ExifTag.Orientation, (ushort)6); // display = rotate 90 deg clockwise
+                img.SetProfile(exif);
+                img.Orientation = Orientation.RightTop;
+                img.Quality = 95;
+                var path = Path.Combine(dir, "o." + ext);
+                img.Write(path, fmt);
+                using (var check = new MagickImage(path))
+                    Assert.Equal(Orientation.RightTop, check.Orientation); // sample really carries the tag
+                using (var bmp = ImageLoader.LoadBitmap(path))
+                {
+                    Assert.Equal(20, bmp.Width);
+                    Assert.Equal(40, bmp.Height);
+                    var top = bmp.GetPixel(10, 3); var bottom = bmp.GetPixel(10, 36);
+                    _out.WriteLine($"{ext}: top {top} bottom {bottom}");
+                    Assert.True(top.R > 200 && top.B < 60, "top must be red");
+                    Assert.True(bottom.B > 200 && bottom.R < 60, "bottom must be blue");
+                }
+            }
+        }
+
+        [Theory]
+        [InlineData("png")]   // GDI+
+        [InlineData("webp")]  // Magick.NET
+        [InlineData("qoi")]   // Magick.NET
+        public void LoadBitmapKeepsAlphaAndScales(string ext)
+        {
+            var dir = TestImages.NewTempDir();
+            using (var img = new MagickImage(MagickColor.FromRgba(0, 128, 255, 128), 300, 200))
+            {
+                var path = Path.Combine(dir, "a." + ext);
+                if (ext == "webp") img.Settings.SetDefine(MagickFormat.WebP, "lossless", true);
+                img.Write(path);
+                using (var bmp = ImageLoader.LoadBitmap(path, 96, 150))
+                {
+                    Assert.Equal(150, bmp.Width);
+                    Assert.Equal(100, bmp.Height);
+                    var c = bmp.GetPixel(75, 50);
+                    _out.WriteLine($"{ext}: {c}");
+                    Assert.InRange(c.A, 120, 136);
+                    Assert.InRange(c.G, 120, 136);
+                    Assert.InRange(c.B, 245, 255);
+                    Assert.InRange(c.R, 0, 8);
+                }
+            }
+        }
+
+        [Fact]
+        public void LoadBitmapFallsBackForCmykTiff()
+        {
+            var dir = TestImages.NewTempDir();
+            using (var img = new MagickImage(MagickColors.Red, 64, 64))
+            {
+                img.ColorSpace = ColorSpace.CMYK;
+                var path = Path.Combine(dir, "cmyk.tif");
+                img.Write(path, MagickFormat.Tiff);
+                using (var bmp = ImageLoader.LoadBitmap(path))
+                {
+                    var c = bmp.GetPixel(32, 32);
+                    _out.WriteLine(c.ToString());
+                    Assert.True(c.R > 200 && c.G < 60 && c.B < 60, "CMYK red must display as red: " + c);
+                }
+            }
+        }
     }
 }
-

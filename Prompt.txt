@@ -1,0 +1,73 @@
+Dies ist ein Prompt. Hör Dir den mal genau an. Verbessere den in Aufbau und Struktur.
+
+Erstelle für die Umsetzung einen Plan. 
+Führen diesen Plan in geeigneten Schritten aus und prüfe nach jedem Schritt das Zwischenergebnis.
+
+Anforderung (kurz): Ich benötige eine UI-Anwendung die Image-Modifikationen im Einzel- oder Batchbetrieb durchführt.
+
+Name: ImagePimper
+Programmiersprache: C#, .NET Framework 4.8
+Lokaler Pfad für das Projekt: "C:\Daten\AiProjects\20261214 ImagePimper"
+
+Erzeuge beine Benutzerdokumentation in deutsch und englisch als Markdown-Datei und Word-Datei.
+
+Später soll die Lösung nach GitHub hochgeladen werden. Dann werde ich ein leeres Repository bereitstellen.
+
+Anforderung (lang):
+
+- Ich benötige eine UI-Anwendung die Image-Modifikationen im Einzel- oder Batchbetrieb durchführt.
+- Die Aufteilung der Controls auf der UI obligt Dir. Beachte, dass wir ggf. später noch Konvertierungsmethoden ergänzen.
+  Dies sollte jederzeit möglich sein.
+- Die UI soll die deutsche Sprache und die englische Sprache unterstützen. Auswahl über das Menü oder über einen Optionen-Dialog.
+- Entscheide selber, ob es ein Optionenmenu erforderlich ist oder nicht.
+- Erzeuge ein cooles Icon für die Anwendung.
+- Primär werden drei in der UI benötigt:
+  1. Auswahl der Images.
+     Hier können die Images, die bearbeitet werden sollen, zusammengestellt. Diese können aus unterschiedlichen Quellen stammen
+	 und unterschiedlicher Dateitypen sein. Diese sollten in einem Grid aufgelistet sein (Name, Endung, Quellpfad). Bereits ausgewählte Dateien
+	 können auch wieder entfernt werden.
+	 Folgende Dateitypen müssen zwingend möglich sein: BMP, JPG, TIF, SVG, PNG, HEIC. Du kannst aber alle weiteren Typen hinzufügen,
+	 die Du unterstützen kannst.
+	 Im Grid sollte bei einem Doppelklick auf ein Bild ein extra Dialog geöffnet werden, der alle möglichen Daten zum Bild anzeigt,
+	 die Du ermitteln kannst. Das können technische Details wie Breite, Höhe, Tiefe, Horizontale oder Vertikale Auflösung (DPI), etc. sein 
+	 oder Dinge wie Erstellungszeitpunkt, Kameradetails, etc.
+	 Über die rechte Maustaste kann eine Option ausgewählt werden, mit der man sich das Bild anzeigen lassen kann. Es soll eine interne
+	 Anzeigemöglich keit geben, aber man sollte über die Optionen auch ein externes Tool konfigurieren können. Dann wird nach Auswahl
+	 der Option das Tool zur Anzeige des Bildes verwendet.
+  2. Definition der Konvertierungsmethode. Hier soll es unterschiedliche Methoden geben, die nicht zwingend zur gleichen Zeit ablaufen
+     müssen, da man diese auch hintereinander laufen lassen kann. Wenn gleichzeitig möglich ist, dann ist es mir auch recht.
+	 2.a Konvertierung in einen anderen Image-/Datei-Typ. Es sollten die gleichen Typen möglich sein, wie unter Punkt 1. Wenn bestimmte
+	     Konstelllationen nicht möglich sind, führe dies bitte in der Dokumentation auf und gib eine entsprechende Meldung bei der
+		 Konvertierung an (Teil 3).
+		 Wenn möglich, sollten die Bilder-Details vom Originalfoto übernommen werden, außer der Anwender wählt eine Option,
+		 dass dies nicht passieren soll (Checkbox in der UI oder Option aus dem Optionendialog).
+     2.b Größenänderung sollen durchgeführt werden.
+	     - Maximalgröße (Speicherplatz)
+		 - Maximalbreite (Pixel oder Prozentual)
+		 - Maximalhöhe (Pixel oder Prozentual)
+		 Wenn ein größerer Wert gewählt wurde, muss Interpoliert werden, damit es nicht zu Pixelig wird. 
+     2.c Objekt erkennen und Umgebung entfernen.
+	     Bei Bildern mit einem zentralen Objekt, soll nur dieses erhalten bleiben und die Umgebung durch eine Farbe ersetzt werden,
+		 die frei über eine Farbpalette wählbar ist. Dies soll bestmöglich erfolgen. Bei nicht spezifischen Objekten erwarte ich keine
+		 Wunder.
+     2.d Grayscaleumwandlung.
+	     Verfahren, Bit-Tiefen, etc. sollten wählbar sein.
+     Bei allen Methoden kann der Anwender werden die Bilder in ein Zielverzeichnis geschrieben. Das Zielverzeichnis kann frei gewählt
+     werden. Das Tool sollte sich das Zielverzeichnis für den nächsten Programmstart merken.
+	 Wird als Zielverzeichnis ein Verzeichnis gewählt, wo Originale liegen, muss vor dem Überscheiben gefragt werden, ob dies erfolgen soll.
+	 Alternativ kann man eine Option anbieten, dass existierende Dateien ungefragt überschrieben werden.
+     Wenn der Anwender es will, kann der neue Dateiname verändert werden. Folgende Format-Bausteine soll es geben:
+	   [N] = Der alte Dateiname ohne die Endung
+	   [YMD] = Datum
+	   {hms] = Zeit
+	   [C] = Zähler
+	      Zusätzlich kann man den Startpunkt, die Schrittweite und die Anzahl der Stellen wählen.
+	   Es gibt eine Option, ob alles groß oder klein geschrieben werden soll. Dies gilt für den neuen Namen und die Endung.
+	 Die Endung hängt am Dateityp (neu oder, wenn der Dateityp sich nicht ändert, am alten).
+	 Diese Umbenennoption kann auch als einzige Methode wählbar sein, muss also mit den anderen Optionen kombinierbar sein.
+  3. Hier wird der Vorgang gestartet und das Ergebnis in einem Grid protokolliert.
+     Angezeigt werden soll die Quelldatei und die Zieldatei und das Konvertierungsergebnis.
+	 Damit das Grid nicht zu breit wird, könnte man immer zwei Zeilen für eine Datei erzeugen. Oben der Dateiname, in der zweiten
+	 Zeile der Pfad. Ggf. kann man auch beides in einer Zeile darstellen. Sei kreativ.
+	 Eine positive Konvertierung sollte grün hinterlegt sein, eine negative Konvertierung rot.
+     

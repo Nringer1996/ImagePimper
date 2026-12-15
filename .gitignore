@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# NuGet
+packages/
+*.nupkg
+
+# Node (doc generator)
+node_modules/
+package-lock.json
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.swp

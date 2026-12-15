@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{39A58F53-C567-42EB-9140-921D09FD46C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImagePimper.Core", "src\ImagePimper.Core\ImagePimper.Core.csproj", "{8F7B126C-406D-4D1D-ADC7-B03CDE305E0A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImagePimper", "src\ImagePimper\ImagePimper.csproj", "{1E1E8BFE-DBB0-42FE-9A2D-B2B87E24B693}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{44822FEE-AFAE-4C59-B012-20FC5C356987}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImagePimper.Tests", "tests\ImagePimper.Tests\ImagePimper.Tests.csproj", "{9ED3C811-7B6B-4569-B01D-637939CE159E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8F7B126C-406D-4D1D-ADC7-B03CDE305E0A}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{8F7B126C-406D-4D1D-ADC7-B03CDE305E0A}.Debug|Any CPU.Build.0 = Debug|x64
+		{8F7B126C-406D-4D1D-ADC7-B03CDE305E0A}.Release|Any CPU.ActiveCfg = Release|x64
+		{8F7B126C-406D-4D1D-ADC7-B03CDE305E0A}.Release|Any CPU.Build.0 = Release|x64
+		{1E1E8BFE-DBB0-42FE-9A2D-B2B87E24B693}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{1E1E8BFE-DBB0-42FE-9A2D-B2B87E24B693}.Debug|Any CPU.Build.0 = Debug|x64
+		{1E1E8BFE-DBB0-42FE-9A2D-B2B87E24B693}.Release|Any CPU.ActiveCfg = Release|x64
+		{1E1E8BFE-DBB0-42FE-9A2D-B2B87E24B693}.Release|Any CPU.Build.0 = Release|x64
+		{9ED3C811-7B6B-4569-B01D-637939CE159E}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{9ED3C811-7B6B-4569-B01D-637939CE159E}.Debug|Any CPU.Build.0 = Debug|x64
+		{9ED3C811-7B6B-4569-B01D-637939CE159E}.Release|Any CPU.ActiveCfg = Release|x64
+		{9ED3C811-7B6B-4569-B01D-637939CE159E}.Release|Any CPU.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8F7B126C-406D-4D1D-ADC7-B03CDE305E0A} = {39A58F53-C567-42EB-9140-921D09FD46C6}
+		{1E1E8BFE-DBB0-42FE-9A2D-B2B87E24B693} = {39A58F53-C567-42EB-9140-921D09FD46C6}
+		{9ED3C811-7B6B-4569-B01D-637939CE159E} = {44822FEE-AFAE-4C59-B012-20FC5C356987}
+	EndGlobalSection
+EndGlobal
